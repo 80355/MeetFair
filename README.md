@@ -1,10 +1,22 @@
-# 碰个面 2.0 · 地图版
+# 碰个面 MeetFair｜地图版 2.0 · AI Skill 1.0
 
 朋友分住不同方向，聚餐在哪儿见？输入 2–6 个出发站，比较每个人的预计用时、最长通勤和时间差，再查看附近餐厅。
 
-**[Windows 下载](https://github.com/80355/MeetFair/raw/refs/heads/main/MeetFair2.exe)　·　[Android 下载](https://github.com/80355/MeetFair/raw/refs/heads/main/MeetFair2.apk)**
+**[Windows 下载](https://github.com/80355/MeetFair/raw/refs/heads/main/MeetFair2.exe)　·　[Android 下载](https://github.com/80355/MeetFair/raw/refs/heads/main/MeetFair2.apk)　·　[AI Skill 下载](https://github.com/80355/MeetFair/raw/refs/heads/main/MeetFair-Skill-1.0.zip)**
 
 Windows 10/11 下载后双击运行。安卓 8 及以上下载 APK 后安装，建议更新系统 WebView。两端独立联网，不用连接同一网络。安卓包已验证签名，尚未做安卓真机测试。
+
+## 在 AI 助手里使用
+
+想直接看地图，选 Windows 或 Android；想在对话里比较大家的路程，选 Skill。两种方式独立使用，不必都装。
+
+1. 下载并解压 [MeetFair Skill 1.0](MeetFair-Skill-1.0.zip)，保留 `meetfair` 文件夹及其中的 `SKILL.md` 和 `scripts`。
+2. 使用支持 Agent Skills、Python 3.9+ 和联网执行脚本的客户端。Claude Code 可将文件夹放在 `~/.claude/skills/`，Codex 放在 `~/.agents/skills/`，然后新建会话。
+3. 直接问：**“北京，西直门、国贸和中关村出发，在哪儿聚餐最公平？给三个备选和一条群邀约。”**
+
+示例：推荐安贞门，三人分别约 28、26、27 分钟，最长与最短相差 2 分钟。实际结果随线路数据变化。
+
+Skill 无需 API Key，仅向高德请求城市列表和城市轨道数据，在运行脚本的设备上计算路线。提供地图和附近美食链接，不含地图点选、公交精算或实时到站。
 
 ## 三种使用方法
 
@@ -38,4 +50,4 @@ Windows 10/11 下载后双击运行。安卓 8 及以上下载 APK 后安装，�
 
 - 轨道时间按站距估算，初次候车 3 分钟，每次换乘 6 分钟，不含进出站、实时班次和临时停运。地图连线并非实际导航轨迹。地理中心可能落在水面或不可达区域，请核对后再出发。
 - 地图及线路来自高德。加载地图会发送地图区域及线路查询；公交精算会向高德提交地点和个人 Key，可能占用配额或产生费用。共享设备请勿保存授权。
-- 仅提供 2.0 安装包与使用说明。[Leaflet 许可](LICENSE-Leaflet.txt)
+- 本仓库提供地图版 2.0 安装包、AI Skill 1.0 和使用说明。[Leaflet 许可](LICENSE-Leaflet.txt)
